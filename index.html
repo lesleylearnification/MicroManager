@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="MicroManager: Let Grow, a five-scenario leadership game about calibrated managerial involvement.">
+  <title>MicroManager: Let Grow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <main id="app" class="app-shell">
+    <section id="introScreen" class="screen intro-screen">
+      <div class="intro-copy">
+        <div class="seal">盆</div>
+        <p class="eyebrow">An Imperial Garden Leadership Game</p>
+        <h1>MicroManager</h1>
+        <h2>Let Grow.</h2>
+        <p class="tagline">Let Go So Your Team Can Grow.</p>
+        <div class="objective">
+          <h3>Game Objective</h3>
+          <p>The Emperor Bonsai is fading, and your position as <strong>Daijō-daijin</strong> hangs by a thread. Guide your tiny Imperial Gardeners through five seasonal challenges, choosing when to step in and when to step back.</p>
+          <p>Restore the Emperor Bonsai before you are respectfully reassigned to the Royal Compost Heap.</p>
+        </div>
+        <button id="startBtn" class="primary-btn">Enter the Imperial Garden</button>
+        <button id="howBtn" class="text-btn">How the game works</button>
+      </div>
+      <div class="intro-art" role="img" aria-label="Tiny Imperial Gardeners tending the ancient Emperor Bonsai.">
+        <img src="assets/emperor-bonsai.jpg" alt="Tiny gardeners care for an enormous ancient bonsai.">
+        <p class="art-caption">The Emperor Bonsai watches all.</p>
+      </div>
+    </section>
+
+    <section id="howScreen" class="screen hidden modal-screen" aria-labelledby="howTitle">
+      <div class="modal-card">
+        <button class="close-btn" id="closeHow" aria-label="Close instructions">×</button>
+        <p class="eyebrow">The Art of Calibrated Leadership</p>
+        <h2 id="howTitle">Read the situation before you touch the shears.</h2>
+        <ol>
+          <li>Each round draws one scenario from each of five micromanagement triggers.</li>
+          <li>Review the facts, then choose your level of involvement.</li>
+          <li>Your choice changes five Leadership Signals immediately and over time.</li>
+          <li>Score at least 80% of the available judgment points to save the Emperor Bonsai.</li>
+        </ol>
+        <p class="small-note">The best choice is not always “delegate.” Effective leadership matches support and control to the person, risk, urgency, and task.</p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Imperial Garden · Spring Trial</p>
+          <h1>MicroManager <span>Let Grow.</span></h1>
+        </div>
+        <div class="round-status">
+          <span id="categoryChip" class="category-chip"></span>
+          <span id="scenarioCount">1 of 5</span>
+        </div>
+      </header>
+
+      <div class="progress-track" aria-label="Round progress">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <section class="dashboard-grid">
+        <aside class="signals-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">The Five Omens</p>
+            <h2>Read the garden.</h2>
+          </div>
+          <div id="signals" class="signals"></div>
+          <div class="judgment-score">
+            <span>Judgment</span>
+            <strong id="judgmentScore">0%</strong>
+          </div>
+        </aside>
+
+        <section class="scenario-stage">
+          <div class="stage-image">
+            <img src="assets/emperor-bonsai.jpg" alt="">
+            <div class="stage-wash"></div>
+            <div class="stage-caption">Every choice sends ripples through the garden.</div>
+          </div>
+
+          <article class="scenario-card">
+            <p id="scenarioCategory" class="eyebrow"></p>
+            <h2 id="scenarioTitle"></h2>
+            <p id="scenarioText" class="scenario-text"></p>
+
+            <details class="evidence-drawer">
+              <summary>Review the situation</summary>
+              <ul id="contextList"></ul>
+            </details>
+
+            <div id="choiceList" class="choice-list" role="group" aria-label="Choose your level of involvement"></div>
+          </article>
+        </section>
+      </section>
+
+      <section id="feedbackPanel" class="feedback-panel hidden" aria-live="polite">
+        <div>
+          <p class="eyebrow">The Garden Responds</p>
+          <h3 id="feedbackTitle"></h3>
+          <p id="feedbackText"></p>
+        </div>
+        <div id="impactSummary" class="impact-summary"></div>
+        <button id="nextBtn" class="primary-btn">Continue</button>
+      </section>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen hidden">
+      <div id="resultHero" class="result-hero">
+        <p class="eyebrow">Imperial Judgment</p>
+        <h1 id="resultTitle"></h1>
+        <p id="resultSubtitle" class="result-subtitle"></p>
+      </div>
+
+      <div class="result-grid">
+        <section class="report-card">
+          <p class="eyebrow">Your Leadership Signals</p>
+          <div id="finalSignals" class="final-signals"></div>
+          <div class="mastery-box">
+            <span>Judgment Mastery</span>
+            <strong id="finalScore"></strong>
+            <small>Passing standard: 80%</small>
+          </div>
+        </section>
+
+        <section class="report-card synthesis-card">
+          <p class="eyebrow">Imperial Scroll</p>
+          <h2>Scholarly Leadership Synthesis</h2>
+          <div id="synthesis"></div>
+        </section>
+      </div>
+
+      <section class="sources-card">
+        <details>
+          <summary>Research foundation and source links</summary>
+          <ul>
+            <li><a href="https://www.apa.org/research-practice/conduct-research/self-determination-theory" target="_blank" rel="noopener">American Psychological Association: Self-Determination Theory</a></li>
+            <li><a href="https://www.apa.org/monitor/2021/10/feature-workers-motivation" target="_blank" rel="noopener">APA Monitor: Autonomy, competence and relatedness at work</a></li>
+            <li><a href="https://www.annualreviews.org/doi/10.1146/annurev-orgpsych-120920-055217" target="_blank" rel="noopener">Edmondson & Bransby: Psychological Safety Comes of Age</a></li>
+            <li><a href="https://www.annualreviews.org/content/journals/10.1146/annurev-orgpsych-031413-091305" target="_blank" rel="noopener">Edmondson & Lei: Psychological Safety review</a></li>
+            <li><a href="https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/situational-judgment-tests/" target="_blank" rel="noopener">U.S. OPM: Situational Judgment Tests</a></li>
+            <li><a href="https://www.gallup.com/workplace/315530/ultimate-guide-micromanagers-signs-causes-solutions.aspx" target="_blank" rel="noopener">Gallup: Micromanagement signs, causes and solutions</a></li>
+          </ul>
+        </details>
+      </section>
+
+      <button id="replayBtn" class="primary-btn replay-btn">Play Another Round</button>
+      <p class="mulch-note">A game about leadership, trust, and letting go. Micromanage too much, and even the finest garden withers. The compost heap is always waiting.</p>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
